@@ -41,7 +41,7 @@ class User(Base):
 class Report(Base):
     __tablename__ = "reports"
     ID : Mapped[UUID] = mapped_column(UUID(as_uuid=True),primary_key=True,default=uuid.uuid4)
-    desc : Mapped[str] = mapped_column(Text(200),nullable=False)
+    desc : Mapped[str] = mapped_column(Text(),nullable=False)
     report_type: Mapped[ReportType] = mapped_column(Enum(ReportType,native_enum=False,values_callable=lambda obj:[e.value for e in obj ]),default=ReportType.GARBAGE)
     user_id : Mapped[UUID] = mapped_column(UUID(as_uuid=True),ForeignKey("users.ID",ondelete="CASCADE"),nullable=False,index=True)
     user : Mapped["User"] = relationship(back_populates="reports")
