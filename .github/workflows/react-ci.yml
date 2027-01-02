@@ -1,19 +1,27 @@
-name: React CI
+
+name: Parishkara React CI
 
 on:
   push:
     branches: [main]
     paths:
-      - 'frontend/**'
-      - '.github/workflows/react-ci.yml'
+      - "frontend/**"
+      - ".github/workflows/react-ci.yml"
+
   pull_request:
     branches: [main]
     paths:
-      - 'frontend/**'
-      - '.github/workflows/react-ci.yml'
+      - "frontend/**"
+      - ".github/workflows/react-ci.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build-and-check:
+    name: Frontend Build and Quality Checks
     runs-on: ubuntu-latest
 
     defaults:
@@ -21,14 +29,14 @@ jobs:
         working-directory: frontend
 
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: 'npm'
+          node-version: 22
+          cache: npm
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
@@ -40,5 +48,8 @@ jobs:
       - name: Type check
         run: npx tsc -b --noEmit
 
-      - name: Build Vite production bundle
+      - name: Run tests
+        run: npm test -- --run
+
+      - name: Build production bundle
         run: npm run build
